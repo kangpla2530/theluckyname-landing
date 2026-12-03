@@ -238,6 +238,21 @@ section{padding:88px 0}
 @media (max-width:640px){.strip-nav{width:42px;height:42px}.strip-nav svg{width:20px;height:20px}}
 .strip img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:12px;background:#5B0C95}
 .strip figcaption{margin-top:10px;font-size:.95rem;font-weight:500;line-height:1.45;color:#fff;text-align:center}
+/* portfolio posters (above the company-work heading); own arrow class so the .strip-nav script is untouched */
+.posters-wrap{position:relative;margin:0 0 56px}
+.posters{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px) / 3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding:4px 0}
+.posters::-webkit-scrollbar{display:none}
+.posters a{display:block;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:1px solid rgba(239,195,92,.5);background:#fff}
+.posters img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.pnav{position:absolute;top:calc(50% - 26px);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:opacity .2s,transform .15s}
+.pnav svg{width:24px;height:24px}
+.pnav:hover{transform:scale(1.06)}
+.pnav.prev{left:-22px}
+.pnav.next{right:-22px}
+.pnav[disabled]{opacity:0;pointer-events:none}
+@media (max-width:1240px){.pnav.prev{left:6px}.pnav.next{right:6px}}
+@media (max-width:980px){.posters{grid-auto-columns:calc((100% - 20px) / 2)}}
+@media (max-width:640px){.posters{grid-auto-columns:86%;gap:14px}.posters-wrap{margin-bottom:40px}.pnav{width:42px;height:42px;top:calc(50% - 21px)}.pnav svg{width:20px;height:20px}}
 
 /* reviews */
 .reviews .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
@@ -529,6 +544,18 @@ footer .disclaim{flex-basis:100%;border-top:1px solid rgba(255,255,255,.1);paddi
 <!-- 3a. TESTIMONIAL: CLIENT LOGOS + PORTFOLIO -->
 <section class="work" aria-labelledby="work-h">
   <div class="wrap">
+    <div class="posters-wrap">
+      <button type="button" class="pnav prev" id="poster-prev" aria-label="เลื่อนดูภาพผลงานก่อนหน้า" data-track="poster_nav" data-loc="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="posters" tabindex="0" aria-label="ภาพผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย เลื่อนดูได้">
+        <a href="img/pf-narasiri.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="narasiri"><img loading="lazy" width="1080" height="1350" src="img/pf-narasiri.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท นาราศิริ โกลด์ จำกัด (NARASIRI GOLDS CO., LTD.) ธุรกิจร้านทอง ผลรวมเลขศาสตร์ 51"></a>
+        <a href="img/pf-threeup.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="threeup"><img loading="lazy" width="1080" height="1350" src="img/pf-threeup.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท ทรี อัพ ฟิตเนส จำกัด (THREE UP FITNESS CO., LTD.) ธุรกิจฟิตเนส ผลรวมเลขศาสตร์ 59"></a>
+        <a href="img/pf-prowin.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="prowin"><img loading="lazy" width="1080" height="1350" src="img/pf-prowin.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท โปรวิน แบดมินตัน จำกัด (PROWIN BADMINTON CO., LTD.) ธุรกิจสนามแบดมินตัน ผลรวมเลขศาสตร์ 56"></a>
+        <a href="img/pf-m2home.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="m2home"><img loading="lazy" width="1080" height="1350" src="img/pf-m2home.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท เอ็มทู โฮม คาร์ จำกัด (M2 HOME CAR CO., LTD.) ธุรกิจซื้อขายรถมือสอง ผลรวมเลขศาสตร์ 56"></a>
+        <a href="img/pf-unityplus.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="unityplus"><img loading="lazy" width="1080" height="1350" src="img/pf-unityplus.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท ยูนิตี้ พลัส คอนสตรัคชั่น จำกัด (UNITY PLUS CONSTRUCTION CO., LTD.) ธุรกิจรับเหมาก่อสร้าง ผลรวมเลขศาสตร์ 15"></a>
+        <a href="img/pf-korsin.webp" target="_blank" rel="noopener" data-track="poster_open" data-loc="korsin"><img loading="lazy" width="1080" height="1350" src="img/pf-korsin.webp" alt="ผลงานตั้งชื่อบริษัทมงคลและโลโก้ฮวงจุ้ย บริษัท ก่อสิน จำกัด (KORSIN CO., LTD.) ธุรกิจรับเหมาก่อสร้าง ผลรวมเลขศาสตร์ 24"></a>
+      </div>
+      <button type="button" class="pnav next" id="poster-next" aria-label="เลื่อนดูภาพผลงานถัดไป" data-track="poster_nav" data-loc="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
     <div class="sec-head">
       <h2 id="work-h">ผลงาน ตั้งชื่อบริษัท</h2>
       <p class="lede">ตัวอย่างชื่อที่ใช้งานจริง พร้อมผลรวมเลขศาสตร์ของแต่ละชื่อ</p>
@@ -847,6 +874,14 @@ window.addEventListener('scroll', function(){
   btns.forEach(function(b){ b.addEventListener('click', function(){ s.scrollBy({left: +b.dataset.dir * s.clientWidth * .9, behavior: 'smooth'}); }); });
   s.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
 })(document.getElementById('strip'));
+/* portfolio posters: arrows (own buttons, separate from .strip-nav above) */
+(function(box){ if (!box) return;
+  var prev = document.getElementById('poster-prev'), next = document.getElementById('poster-next');
+  function upd(){ var max = box.scrollWidth - box.clientWidth - 4; if (prev) prev.disabled = box.scrollLeft <= 4; if (next) next.disabled = box.scrollLeft >= max; }
+  if (prev) prev.addEventListener('click', function(){ box.scrollBy({left: -box.clientWidth, behavior: 'smooth'}); });
+  if (next) next.addEventListener('click', function(){ box.scrollBy({left: box.clientWidth, behavior: 'smooth'}); });
+  box.addEventListener('scroll', upd, {passive: true}); addEventListener('resize', upd); upd();
+})(document.querySelector('.work .posters'));
 document.querySelectorAll('.faq details').forEach(function(d){
   d.addEventListener('toggle', function(){ if (d.open) track('faq_open', {question: d.querySelector('summary').textContent}); });
 });
